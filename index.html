@@ -87,6 +87,34 @@
       line-height: 1.6;
     }
 
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 28px;
+    }
+
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border: 1px solid rgba(0, 113, 227, 0.18);
+      border-radius: 999px;
+      background: rgba(0, 113, 227, 0.06);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .hero-link:hover {
+      background: rgba(0, 113, 227, 0.1);
+      transform: translateY(-1px);
+    }
+
     /* ── Video Sections ── */
     .video-section {
       padding: 60px 0 80px;
@@ -482,6 +510,9 @@
       <div class="hero-badge">UIST 2026 &middot; Under Review</div>
       <h1>NoonChi</h1>
       <p class="subtitle">Comprehension-Enhanced Audio-Visual Delivery<br>of VLM Responses in XR</p>
+      <div class="hero-actions">
+        <a class="hero-link" href="./NoonChi_UIST2026.pdf" target="_blank" rel="noopener noreferrer">Paper (Under Review)</a>
+      </div>
     </div>
   </section>
 
