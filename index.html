@@ -806,14 +806,19 @@
     }
 
     function handleYouTubePlayerReady(event, shouldAutoplay) {
+      event.target.setVolume(100);
+
       if (shouldAutoplay) {
         event.target.mute();
         event.target.playVideo();
+      } else {
+        event.target.unMute();
       }
     }
 
     function handleYouTubePlayerStateChange(event) {
       if (event.data === YT.PlayerState.PLAYING) {
+        event.target.setVolume(100);
         pauseOtherYoutubePlayers(event.target);
       }
     }
