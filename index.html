@@ -1,805 +1,842 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NoonChi: Referent-Aware Audio-Visual Delivery of VLM Responses in XR</title>
+  <title>NoonChi: Comprehension-Enhanced Audio-Visual Delivery of VLM Responses in XR</title>
+  <meta name="description" content="NoonChi automatically transforms free-form VLM responses into coordinated audio-visual presentations in XR.">
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --text: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-tertiary: #aeaeb2;
+      --accent: #0071e3;
+      --border: #e5e5e7;
+      --radius: 16px;
+      --max-width: 1080px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: 'Noto Sans', sans-serif;
-    }
-    .title, .subtitle, h1, h2, h3 {
-      font-family: 'Google Sans', 'Noto Sans', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .hero-body {
-      padding: 3rem 1.5rem 2rem;
+    /* ── Layout ── */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
     }
-    .publication-title {
-      font-size: 2.4rem;
-      font-weight: 700;
-      line-height: 1.25;
+
+    section {
+      padding: 80px 0;
     }
-    .publication-authors {
-      font-size: 1.1rem;
+
+    section + section {
+      border-top: 1px solid var(--border);
     }
-    .author-block {
-      margin: 0 0.4rem;
+
+    /* ── Hero ── */
+    .hero {
+      padding: 100px 0 0;
+      text-align: center;
+      border-top: none;
     }
-    .publication-venue {
-      color: #555;
-      font-size: 1rem;
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.8rem;
       font-weight: 600;
-    }
-    .link-block a {
-      margin: 0.25rem;
-      border-radius: 6px;
-    }
-
-    .section {
-      padding: 3rem 1.5rem;
-    }
-    .section-title {
-      font-size: 1.75rem;
-      font-weight: 700;
-      margin-bottom: 1.5rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 2px solid #e8e8e8;
-    }
-    .abstract-text {
-      font-size: 1rem;
-      line-height: 1.75;
-      text-align: justify;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(0, 113, 227, 0.08);
+      padding: 6px 16px;
+      border-radius: 99px;
+      margin-bottom: 28px;
     }
 
-    .demo-video-wrap {
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero .subtitle {
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      font-weight: 400;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ── Video Sections ── */
+    .video-section {
+      padding: 60px 0 80px;
+    }
+
+    .video-wrapper {
       width: 100%;
-      border-radius: 8px;
-      background: #000;
+      border-radius: var(--radius);
       overflow: hidden;
+      background: #000;
+      aspect-ratio: 16 / 9;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
     }
-    .demo-video-wrap video {
+
+    .video-wrapper iframe,
+    .scenario-video iframe {
       width: 100%;
+      height: 100%;
       display: block;
+      border: 0;
     }
 
-    .video-half-wrap {
+    .video-caption {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--text-tertiary);
+    }
+
+    .video-caption.video-caption-accent {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── Section Headers ── */
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+      line-height: 1.7;
+    }
+
+    /* ── Abstract ── */
+    .abstract-content {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
       width: 100%;
-      border-radius: 8px;
-      background: #000;
-      overflow: hidden;
+      max-width: 100%;
+      line-height: 1.8;
+    }
+
+    /* ── Pipeline / System Overview ── */
+    .system-overview-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 616px) 320px;
+      gap: 34px;
+      justify-content: center;
+      align-items: start;
+      margin-top: 28px;
+    }
+
+    .system-overview-figure {
+      width: 100%;
+    }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 0;
+    }
+
+    .pipeline-step {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 8px 14px;
+      align-items: start;
+      background: var(--surface);
+      padding: 18px 18px 18px 16px;
+      text-align: left;
+      border-radius: 14px;
       position: relative;
     }
-    .video-half-wrap video {
-      width: 100%;
-      display: block;
-    }
-    .video-speed-label {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      color: rgba(255,255,255,0.8);
-      font-size: 0.9rem;
-      font-weight: 600;
-      z-index: 5;
-      pointer-events: none;
-    }
-    .video-reset-btn {
-      position: absolute;
-      bottom: 8px;
-      right: 8px;
+
+    .pipeline-step .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      border: none;
-      background: rgba(0,0,0,0.4);
-      color: white;
-      font-size: 0.85rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 5;
-      transition: background 0.2s;
-    }
-    .video-reset-btn:hover {
-      background: rgba(0,0,0,0.65);
-    }
-    .video-label {
-      text-align: center;
-      margin-top: 0.5rem;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    .video-sublabel {
-      text-align: center;
-      color: #777;
-      font-size: 0.82rem;
-      margin-top: 0.1rem;
-    }
-
-    .comparison-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
-    .comparison-cell {
-      padding: 0.6rem;
-      border-radius: 10px;
-      border: 2px solid transparent;
-      background: transparent;
-    }
-    .comparison-cell-ours {
-      padding: 0.6rem;
-      border-radius: 10px;
-      border: 2.5px solid #1a6e3c;
-      background: #f0faf4;
-      position: relative;
-    }
-    .ours-badge {
-      position: absolute;
-      top: -11px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1a6e3c;
-      color: white;
-      font-size: 0.75rem;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 2px 14px;
-      border-radius: 20px;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-      z-index: 1;
-    }
-    @media (max-width: 600px) {
-      .comparison-grid {
-        grid-template-columns: 1fr;
-      }
-      .publication-title {
-        font-size: 1.6rem;
-      }
+      margin-bottom: 0;
+      grid-row: 1 / span 2;
     }
 
-    .side-by-side-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
-    @media (max-width: 600px) {
-      .side-by-side-grid {
-        grid-template-columns: 1fr;
-      }
+    .pipeline-step h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+      align-self: end;
     }
 
-    .tag-worldtrack { background: #1a6e3c; color: #fff; }
-    .tag-kf         { background: #555; color: #fff; }
-    .tag-of         { background: #555; color: #fff; }
-    .tag-fp         { background: #555; color: #fff; }
-
-    .color-legend {
-      display: inline-flex;
-      align-items: center;
-      gap: 1.2rem;
-      background: rgba(255,255,255,0.92);
-      border: 1px solid #ddd;
-      border-radius: 20px;
-      padding: 0.35rem 1rem;
-      font-size: 0.82rem;
-      font-style: normal;
-      color: #333;
-      flex-wrap: wrap;
-      justify-content: center;
+    .pipeline-step p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
     }
-    .legend-dot {
-      display: inline-block;
-      width: 11px; height: 11px;
-      border-radius: 50%;
-      margin-right: 4px;
-      vertical-align: middle;
-    }
-    .legend-green  { background: #22c55e; }
-    .legend-blue   { background: #3b82f6; }
-    .legend-red    { background: #ef4444; }
 
-    .paper-figure {
-      border-radius: 10px;
+    .system-overview-media {
+      width: 100%;
+      border-radius: var(--radius);
       overflow: hidden;
-      border: 1px solid #e0e0e0;
       background: #fff;
     }
-    .paper-figure img {
-      width: 100%;
-      display: block;
-    }
-    .figure-caption {
-      font-size: 0.85rem;
-      color: #555;
-      text-align: left;
-      padding: 0.6rem 1rem 0.8rem;
-      line-height: 1.5;
-      background: #fafafa;
-      border-top: 1px solid #eee;
-    }
 
-    .carousel-outer {
-      position: relative;
-      overflow: hidden;
-    }
-    .carousel-viewport {
-      overflow: visible;
-      position: relative;
-      width: 66.667%;
-      margin: 0 auto;
-    }
-    .carousel-track {
-      display: flex;
-      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .carousel-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      transition: transform 0.45s cubic-bezier(0.4,0,0.2,1), opacity 0.45s ease;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #000;
-      position: relative;
-    }
-    .carousel-slide video {
-      width: 100%;
+    .system-overview-img {
+      margin-top: 0;
       display: block;
-      background: #000;
-    }
-    .carousel-slide .video-reset-btn {
-      position: absolute;
-      bottom: 8px;
-      right: 8px;
-    }
-    .carousel-slide.side {
-      transform: scale(0.85);
-      opacity: 0.45;
-      cursor: pointer;
-    }
-    .carousel-slide.active {
       transform: scale(1);
-      opacity: 1;
+      transform-origin: center;
     }
-    .carousel-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(0,0,0,0.45);
-      border: none;
-      color: white;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer;
-      z-index: 10;
-      display: flex;
+
+    .mapping-table {
+      display: grid;
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .mapping-row {
+      display: grid;
+      gap: 20px;
+      padding: 28px 24px 24px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #fafafc 100%);
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.04);
+      align-items: start;
+    }
+
+    .mapping-state {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px 16px;
       align-items: center;
-      justify-content: center;
-      transition: background 0.2s;
     }
-    .carousel-btn:hover { background: rgba(0,0,0,0.75); }
-    .carousel-btn-prev { left: 10px; }
-    .carousel-btn-next { right: 10px; }
-    .carousel-dots {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .carousel-dot {
-      width: 10px; height: 10px;
+
+    .mapping-state-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: #bbb;
-      cursor: pointer;
-      transition: background 0.25s, width 0.25s;
-      flex-shrink: 0;
-    }
-    .carousel-dot.active {
-      width: 36px;
-      background: #1a6e3c;
-    }
-    .carousel-slide-title {
-      text-align: center;
-      margin-top: 1rem;
-      font-family: 'Google Sans', 'Noto Sans', sans-serif;
-      font-size: 1.15rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      color: #222;
-      min-height: 1.5em;
-    }
-    .carousel-caption {
-      text-align: center;
-      margin-top: 0.3rem;
-      font-size: 0.88rem;
-      color: #666;
-      min-height: 1.4em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
-    .key-number {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #1a6e3c;
-      line-height: 1;
-    }
-    .key-number-label {
-      font-size: 0.85rem;
-      color: #555;
-      margin-top: 0.2rem;
+    .mapping-row.present .mapping-state-badge {
+      background: #e8f5e9;
+      color: #2e7d32;
     }
 
+    .mapping-row.absent .mapping-state-badge {
+      background: #e8eaf6;
+      color: #3949ab;
+    }
+
+    .mapping-row.abstract .mapping-state-badge {
+      background: #fff3e0;
+      color: #e65100;
+    }
+
+    .mapping-state h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .mapping-state p {
+      grid-column: 1 / -1;
+      max-width: 760px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .mapping-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .mapping-card {
+      min-width: 0;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.03);
+    }
+
+    .mapping-card-image {
+      height: 220px;
+      padding: 10px;
+      background: linear-gradient(180deg, #f8f8fb 0%, #f2f3f7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mapping-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .mapping-row.abstract .mapping-card-image {
+      height: auto;
+    }
+
+    .mapping-row.abstract .mapping-card-image img {
+      height: auto;
+      object-fit: initial;
+    }
+
+    /* ── Scenario Videos ── */
+    .scenario-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      margin-top: 40px;
+    }
+
+    .scenario-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .scenario-item:nth-child(even) {
+      direction: rtl;
+    }
+
+    .scenario-item:nth-child(even) > * {
+      direction: ltr;
+    }
+
+    .scenario-video {
+      width: 100%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #000;
+      aspect-ratio: 16 / 9;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .scenario-video video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .scenario-info h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .scenario-info p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .scenario-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(0, 113, 227, 0.08);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    /* ── Footer ── */
     footer {
-      background: #f5f5f5;
-      padding: 1.5rem;
       text-align: center;
-      font-size: 0.85rem;
-      color: #666;
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+      color: var(--text-tertiary);
+      font-size: 0.8rem;
+    }
+
+    /* ── Figure Images ── */
+    .figure-img {
+      width: 100%;
+      border-radius: var(--radius);
+      margin-top: 36px;
+    }
+
+    .figure-caption {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--text-tertiary);
+      line-height: 1.5;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      section { padding: 60px 0; }
+      .hero { padding: 60px 0 0; }
+
+      .scenario-item,
+      .scenario-item:nth-child(even) {
+        grid-template-columns: 1fr;
+        direction: ltr;
+      }
+
+      .system-overview-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .system-overview-figure {
+        max-width: 616px;
+        margin: 0 auto;
+      }
+
+      .mapping-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .mapping-card-image {
+        height: 220px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .mapping-gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── Fade-in Animation ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
   </style>
 </head>
 <body>
 
-<section class="hero">
-  <div class="hero-body">
-    <div class="container is-max-desktop has-text-centered">
-
-      <h1 class="title is-2 publication-title">
-        NoonChi: Referent-Aware Audio-Visual Delivery<br>of VLM Responses in XR
-      </h1>
-
-      <div class="publication-authors" style="margin: 1rem 0;">
-        <span class="author-block">Anonymous Authors</span>
-      </div>
-
-      <!-- TODO: Replace with venue / status -->
-      <div class="publication-venue" style="margin-bottom: 1rem;">
-        Under Review
-      </div>
-
-      <div class="link-block" style="margin-top: 1rem;">
-        <!-- TODO: Replace href with your PDF URL when ready -->
-        <a class="button is-dark is-rounded" href="#" onclick="return false;" style="opacity:0.5; cursor:default;">
-          <span class="icon"><i class="fas fa-file-pdf"></i></span>
-          <span>Paper (Under Review)</span>
-        </a>
-        <!-- TODO: Replace href with your code URL when ready -->
-        <a class="button is-dark is-rounded" href="#" onclick="return false;" style="opacity:0.5; cursor:default;">
-          <span class="icon"><i class="fab fa-github"></i></span>
-          <span>Code (Coming Soon)</span>
-        </a>
-      </div>
-
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">UIST 2026 &middot; Under Review</div>
+      <h1>NoonChi</h1>
+      <p class="subtitle">Comprehension-Enhanced Audio-Visual Delivery<br>of VLM Responses in XR</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" style="padding-top: 0;">
-  <div class="container is-max-desktop">
-
-    <div style="text-align:center; margin-bottom:1rem;">
-      <span class="color-legend">
-        <span><span class="legend-dot legend-green"></span><strong>Green</strong> — Final pose</span>
-        <span><span class="legend-dot legend-blue"></span><strong>Blue</strong> — Predicted pose</span>
-        <span><span class="legend-dot legend-red"></span><strong>Red</strong> — Occluded / failure</span>
-      </span>
+  <!-- Main Demo Video -->
+  <section class="video-section" style="border-top: none; padding-top: 48px;">
+    <div class="container">
+      <div class="video-wrapper fade-in">
+        <iframe
+          id="main-demo-player"
+          class="youtube-embed"
+          data-video-id="sTqTd6ExhLM"
+          data-autoplay="true"
+          src="https://www.youtube.com/embed/sTqTd6ExhLM?enablejsapi=1&playsinline=1&controls=1&rel=0&mute=1&autoplay=1&loop=1&playlist=sTqTd6ExhLM"
+          title="System demonstration of NoonChi"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p class="video-caption video-caption-accent">System demonstration of NoonChi</p>
     </div>
+  </section>
 
-    <div class="carousel-outer" id="teaser-carousel">
-      <div class="carousel-viewport">
-        <div class="carousel-track" id="carousel-track">
+  <!-- Scenario Videos -->
+  <section>
+    <div class="container">
+      <div class="section-label fade-in">Scenario Demonstrations</div>
+      <h2 class="section-title fade-in">Full Scenario Videos</h2>
+      <p class="section-desc fade-in" style="max-width: 100%;">
+        Each scenario demonstrates NoonChi's end-to-end pipeline in a different real-world context.
+      </p>
 
-          <!-- TODO: Replace with your teaser videos -->
-          <div class="carousel-slide">
-            <video muted loop playsinline preload="auto">
-              <source src="./videos/teaser-1.mp4" type="video/mp4">
-            </video>
+      <div class="scenario-grid">
+
+        <!-- Scenario 1: Art -->
+        <div class="scenario-item fade-in">
+          <div class="scenario-video">
+            <iframe
+              id="art-player"
+              class="youtube-embed"
+              data-video-id="Na4somc-s7w"
+              data-autoplay="false"
+              src="https://www.youtube.com/embed/Na4somc-s7w?enablejsapi=1&playsinline=1&controls=1&rel=0"
+              title="Art Explanation"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
           </div>
-
-          <div class="carousel-slide">
-            <video muted loop playsinline preload="metadata">
-              <source src="./videos/teaser-2.mp4" type="video/mp4">
-            </video>
+          <div class="scenario-info">
+            <h3>Art Explanation</h3>
+            <p>Spatial highlights and keywords guide your gaze through the mural reproduction, helping you quickly see where to look and how the composition is organized. Web searched imagery and a generated panoramic view help you understand the original space where the work was painted.</p>
           </div>
+        </div>
 
-          <div class="carousel-slide">
-            <video muted loop playsinline preload="metadata">
-              <source src="./videos/teaser-3.mp4" type="video/mp4">
-            </video>
+        <!-- Scenario 3: Mars -->
+        <div class="scenario-item fade-in">
+          <div class="scenario-video">
+            <iframe
+              id="presentation-player"
+              class="youtube-embed"
+              data-video-id="4_dUL9m2Zr0"
+              data-autoplay="false"
+              src="https://www.youtube.com/embed/4_dUL9m2Zr0?enablejsapi=1&playsinline=1&controls=1&rel=0"
+              title="Presentation Deep-Dive"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
           </div>
+          <div class="scenario-info">
+            <h3>Presentation Deep-Dive</h3>
+            <p>During a presentation about the Mars rover, you may want to go beyond what appears on the slide. You can inspect the visible parts, learn their roles, and bring on-the-fly generated power-management components into your space as a 3D object.</p>
+          </div>
+        </div>
 
+        <!-- Scenario 4: Machine -->
+        <div class="scenario-item fade-in">
+          <div class="scenario-video">
+            <iframe
+              id="machine-player"
+              class="youtube-embed"
+              data-video-id="bkuFP_LZeOw"
+              data-autoplay="false"
+              src="https://www.youtube.com/embed/bkuFP_LZeOw?enablejsapi=1&playsinline=1&controls=1&rel=0"
+              title="Machine Setup"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="scenario-info">
+            <h3>Machine Setup</h3>
+            <p>If you are using a coffee machine for the first time, you can see which parts are needed at each step and where they should go through intuitive 3D arrows. If an off-screen item such as a cup is needed, you are shown the generated object and where it should be placed in the real world.</p>
+          </div>
+        </div>
+
+        <!-- Scenario 5: Shopping -->
+        <div class="scenario-item fade-in">
+          <div class="scenario-video">
+            <iframe
+              id="shopping-player"
+              class="youtube-embed"
+              data-video-id="GQIqrTRA5Ss"
+              data-autoplay="false"
+              src="https://www.youtube.com/embed/GQIqrTRA5Ss?enablejsapi=1&playsinline=1&controls=1&rel=0"
+              title="Product Comparison"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="scenario-info">
+            <h3>Product Comparison</h3>
+            <p>While traveling abroad, you may want a tasty instant noodle that is not spicy. You can compare unfamiliar options by flavor profile and preview representative cooked bowls before you shop.</p>
+          </div>
+        </div>
+
+        <!-- Scenario 6: Matcha -->
+        <div class="scenario-item fade-in">
+          <div class="scenario-video">
+            <iframe
+              id="matcha-player"
+              class="youtube-embed"
+              data-video-id="PcSLJlKCzuk"
+              data-autoplay="false"
+              src="https://www.youtube.com/embed/PcSLJlKCzuk?enablejsapi=1&playsinline=1&controls=1&rel=0"
+              title="Matcha Brewing"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="scenario-info">
+            <h3>Matcha Brewing</h3>
+            <p>As you follow a step-by-step matcha guide, spatial highlights direct your attention to the tools you need. A reference image shows the target froth texture, while keywords keep water temperature and ratios visible.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Abstract -->
+  <section>
+    <div class="container">
+      <div class="section-label fade-in">Abstract</div>
+      <p class="abstract-content fade-in">
+        Delivering information-dense agent responses remains a challenge for eXtended Reality (XR) systems. Audio-only output imposes a high cognitive load, and text overlays clutter the limited field of view. NoonChi is an XR agent system that automatically transforms free-form VLM responses into coordinated audio-visual presentations. It segments a response into atomic units, assigns each unit a visual modality suited to its content, and synchronizes every visual cue to the corresponding moment in the audio narration. A user study (N=12) comparing NoonChi against an audio-with-text baseline showed improved comprehension, lower cognitive load, and higher satisfaction.
+      </p>
+    </div>
+  </section>
+
+  <!-- System Overview -->
+  <section>
+    <div class="container">
+      <div class="section-label fade-in">System Overview</div>
+      <h2 class="section-title fade-in">Comprehension-Enhanced Orchestration</h2>
+      <p class="section-desc fade-in">
+        NoonChi transforms a single free-form response into a synchronized audio-visual presentation through a five-stage pipeline.
+      </p>
+      <div class="system-overview-layout fade-in">
+        <div class="system-overview-figure">
+          <div class="system-overview-media">
+            <img class="figure-img system-overview-img" src="./images/SystemOverviewShorten.png" alt="System overview of NoonChi">
+          </div>
+          <p class="figure-caption">System overview of NoonChi.</p>
+        </div>
+        <div class="pipeline">
+          <div class="pipeline-step">
+            <div class="step-number">1</div>
+            <h4>Response Generator</h4>
+            <p>Produces an information-dense response grounded in the user's current view.</p>
+          </div>
+          <div class="pipeline-step">
+            <div class="step-number">2</div>
+            <h4>Response Segmenter</h4>
+            <p>Decomposes the response into referentially coherent atomic segments.</p>
+          </div>
+          <div class="pipeline-step">
+            <div class="step-number">3</div>
+            <h4>Modality Assigner</h4>
+            <p>Classifies each segment's referent state and selects the matched visual support.</p>
+          </div>
+          <div class="pipeline-step">
+            <div class="step-number">4</div>
+            <h4>Visual/Audio Generator</h4>
+            <p>Generates visual assets and synthesizes timestamped speech with SSML marks.</p>
+          </div>
+          <div class="pipeline-step">
+            <div class="step-number">5</div>
+            <h4>Sync Manager</h4>
+            <p>Choreographs each visual cue at the exact moment it becomes relevant.</p>
+          </div>
         </div>
       </div>
-
-      <button class="carousel-btn carousel-btn-prev" id="carousel-prev" aria-label="Previous">&#8249;</button>
-      <button class="carousel-btn carousel-btn-next" id="carousel-next" aria-label="Next">&#8250;</button>
     </div>
+  </section>
 
-    <div class="carousel-slide-title" id="carousel-title"><span style="color:#999;font-weight:400;font-size:0.9em;">Demo:</span> Teaser 1</div>
-    <div class="carousel-caption" id="carousel-caption">
-      TODO: Replace with teaser caption 1.
-    </div>
-    <div class="carousel-dots" id="carousel-dots">
-      <div class="carousel-dot active" data-idx="0"></div>
-      <div class="carousel-dot" data-idx="1"></div>
-      <div class="carousel-dot" data-idx="2"></div>
-    </div>
-
-  </div>
-</section>
-
-<script>
-(function () {
-  const slideMeta = [
-    { title: 'Teaser 1', desc: 'TODO: Replace with teaser caption 1.' },
-    { title: 'Teaser 2', desc: 'TODO: Replace with teaser caption 2.' },
-    { title: 'Teaser 3', desc: 'TODO: Replace with teaser caption 3.' },
-  ];
-
-  const track    = document.getElementById('carousel-track');
-  const dots     = document.querySelectorAll('.carousel-dot');
-  const titleEl  = document.getElementById('carousel-title');
-  const caption  = document.getElementById('carousel-caption');
-  const slideEls = Array.from(track.querySelectorAll('.carousel-slide'));
-  const videos   = track.querySelectorAll('video');
-  const n        = slideEls.length;
-  let current    = 0;
-  let animating  = false;
-
-  function reorder(idx) {
-    slideEls.forEach(function(el, i) {
-      var diff = ((i - idx) % n + n) % n;
-      if (diff === 0) {
-        el.style.order = 1;
-      } else if (diff === n - 1) {
-        el.style.order = 0;
-      } else {
-        el.style.order = 1 + diff;
-      }
-    });
-  }
-
-  function applyClasses(idx) {
-    slideEls.forEach(function(el, i) {
-      el.classList.remove('active', 'side');
-      el.classList.add(i === idx ? 'active' : 'side');
-    });
-  }
-
-  function updateMeta(idx) {
-    dots.forEach(function(d, i) { d.classList.toggle('active', i === idx); });
-    titleEl.innerHTML = '<span style="color:#999;font-weight:400;font-size:0.9em;">Demo:</span> ' + slideMeta[idx].title;
-    caption.innerHTML = slideMeta[idx].desc;
-    videos.forEach(function(v, i) {
-      if (i === idx) { v.play().catch(function(){}); } else { v.pause(); }
-    });
-  }
-
-  function slideTo(idx, direction) {
-    idx = ((idx % n) + n) % n;
-    if (idx === current || animating) return;
-    animating = true;
-
-    if (direction === undefined) {
-      var fwd = ((idx - current) % n + n) % n;
-      direction = (fwd <= n / 2) ? -1 : 1;
-    }
-
-    var target = direction === -1 ? '-200%' : '0%';
-    track.style.transition = 'transform 0.45s cubic-bezier(0.4, 0, 0.2, 1)';
-    track.style.transform = 'translateX(' + target + ')';
-
-    function onEnd() {
-      track.removeEventListener('transitionend', onEnd);
-      current = idx;
-      track.style.transition = 'none';
-      reorder(idx);
-      track.style.transform = 'translateX(-100%)';
-      track.offsetHeight;
-      applyClasses(idx);
-      updateMeta(idx);
-      track.style.transition = 'transform 0.45s cubic-bezier(0.4, 0, 0.2, 1)';
-      animating = false;
-    }
-
-    track.addEventListener('transitionend', onEnd);
-  }
-
-  slideEls.forEach(function(el, i) {
-    el.addEventListener('click', function() {
-      if (i !== current) slideTo(i);
-    });
-  });
-
-  document.getElementById('carousel-prev').addEventListener('click', function() { slideTo(current - 1, 1); });
-  document.getElementById('carousel-next').addEventListener('click', function() { slideTo(current + 1, -1); });
-  dots.forEach(function(d) { d.addEventListener('click', function() { slideTo(+d.dataset.idx); }); });
-
-  track.style.transition = 'none';
-  reorder(0);
-  track.style.transform = 'translateX(-100%)';
-  applyClasses(0);
-  updateMeta(0);
-  track.offsetHeight;
-  track.style.transition = 'transform 0.45s cubic-bezier(0.4, 0, 0.2, 1)';
-})();
-</script>
-
-<section class="section" style="background:#fafafa; border-top:1px solid #eee; border-bottom:1px solid #eee; padding-bottom:2rem;">
-  <div class="container is-max-desktop">
-    <h2 class="section-title has-text-centered" style="color:#000;">Overview</h2>
-
-    <div class="paper-figure" style="margin-bottom: 1.5rem;">
-      <!-- TODO: Replace with your first figure -->
-      <img src="./images/overview-figure-1.jpg" alt="Overview figure 1">
-      <div class="figure-caption">
-        <strong style="color:#000;">TODO: Figure 1 caption title.</strong> Replace this with your first overview figure caption.
-      </div>
-    </div>
-
-    <div class="paper-figure">
-      <!-- TODO: Replace with your second figure -->
-      <img src="./images/overview-figure-2.jpg" alt="Overview figure 2">
-      <div class="figure-caption">
-        <strong style="color:#000;">TODO: Figure 2 caption title.</strong> Replace this with your second overview figure caption.
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section class="section" style="border-bottom:1px solid #eee;">
-  <div class="container is-max-desktop">
-    <h2 class="section-title has-text-centered">Abstract</h2>
-    <p class="abstract-text">
-      TODO: Replace with your abstract paragraph 1.
-    </p>
-    <br>
-    <p class="abstract-text">
-      TODO: Replace with your abstract paragraph 2.
-    </p>
-
-    <div class="columns has-text-centered" style="margin-top: 2rem;">
-      <div class="column">
-        <div class="key-number">X&times;</div>
-        <div class="key-number-label">TODO metric 1</div>
-      </div>
-      <div class="column">
-        <div class="key-number">Y FPS</div>
-        <div class="key-number-label">TODO metric 2</div>
-      </div>
-      <div class="column">
-        <div class="key-number">&lt; Z ms</div>
-        <div class="key-number-label">TODO metric 3</div>
-      </div>
-      <div class="column">
-        <div class="key-number">A%</div>
-        <div class="key-number-label">TODO metric 4</div>
-      </div>
-      <div class="column">
-        <div class="key-number">B%</div>
-        <div class="key-number-label">TODO metric 5</div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section class="section" style="background:#fafafa; border-top:1px solid #eee; border-bottom:1px solid #eee;">
-  <div class="container is-max-desktop">
-    <h2 class="section-title has-text-centered">Demonstrations</h2>
-
-    <h3 class="has-text-centered" style="font-size:1.15rem; font-weight:600; margin-bottom:0.5rem;">Demo Group 1</h3>
-    <p style="color:#666; font-size:0.9rem; margin-bottom:1rem;">
-      TODO: Replace with the description for your first comparison section.
-    </p>
-
-    <div style="text-align:center; margin-bottom:1.25rem;">
-      <span class="color-legend">
-        <span><span class="legend-dot legend-green"></span><strong>Green</strong> — Final pose</span>
-        <span><span class="legend-dot legend-blue"></span><strong>Blue</strong> — Predicted pose</span>
-        <span><span class="legend-dot legend-red"></span><strong>Red</strong> — Occluded / failure</span>
-      </span>
-    </div>
-
-    <div class="comparison-grid">
-
-      <div class="comparison-cell">
-        <div class="video-half-wrap">
-          <video autoplay muted loop playsinline>
-            <source src="./videos/comparison-1.mp4" type="video/mp4">
-          </video>
+  <!-- Modalities -->
+  <section>
+    <div class="container">
+      <div class="section-label fade-in">Visual Modalities</div>
+      <h2 class="section-title fade-in">Adapting to Referent State</h2>
+      <p class="section-desc fade-in">
+        Each segment is classified by its referent's relationship to the user's environment, and receives a matched visual modality.
+      </p>
+      <div class="mapping-table fade-in" aria-label="Mapping from referent state to visual modalities">
+        <div class="mapping-row present">
+          <div class="mapping-state">
+            <span class="mapping-state-badge">Present</span>
+            <h3>Visible in the user's scene</h3>
+            <p>When the referent is already in view, NoonChi grounds attention directly in the surrounding world and layers extra support only when the instruction needs more precision.</p>
+          </div>
+          <div class="mapping-gallery">
+            <article class="mapping-card">
+              <div class="mapping-card-image">
+                <img src="./images/Present_Base.png" alt="Present referent state example with a spatial highlight">
+              </div>
+            </article>
+            <article class="mapping-card">
+              <div class="mapping-card-image">
+                <img src="./images/Present_Arrow.png" alt="Present referent state example with a 3D arrow">
+              </div>
+            </article>
+            <article class="mapping-card">
+              <div class="mapping-card-image">
+                <img src="./images/Present_Keyword.png" alt="Present referent state example with keywords">
+              </div>
+            </article>
+          </div>
         </div>
-        <div class="video-label">Baseline 1</div>
-        <div class="video-sublabel">TODO: Replace with explanation.</div>
-      </div>
 
-      <div class="comparison-cell">
-        <div class="video-half-wrap">
-          <video autoplay muted loop playsinline>
-            <source src="./videos/comparison-2.mp4" type="video/mp4">
-          </video>
+        <div class="mapping-row absent">
+          <div class="mapping-state">
+            <span class="mapping-state-badge">Absent</span>
+            <h3>Missing from the current view</h3>
+            <p>When the referent is off-screen, elsewhere, or no longer physically present, NoonChi generates or retrieves supporting visuals and can deepen them based on the user's need.</p>
+          </div>
+          <div class="mapping-gallery">
+            <article class="mapping-card">
+              <div class="mapping-card-image">
+                <img src="./images/Absent_Base.png" alt="Absent referent state example with a reference image">
+              </div>
+            </article>
+            <article class="mapping-card">
+              <div class="mapping-card-image">
+                <img src="./images/Absent_Panoramic.png" alt="Absent referent state example with a panoramic view">
+              </div>
+            </article>
+            <article class="mapping-card">
+              <div class="mapping-card-image">
+                <img src="./images/Absent_3DObject.png" alt="Absent referent state example with a 3D object">
+              </div>
+            </article>
+            <article class="mapping-card">
+              <div class="mapping-card-image">
+                <img src="./images/Absent_Keyword.png" alt="Absent referent state example with keywords">
+              </div>
+            </article>
+          </div>
         </div>
-        <div class="video-label">Baseline 2</div>
-        <div class="video-sublabel">TODO: Replace with explanation.</div>
-      </div>
 
-      <div class="comparison-cell">
-        <div class="video-half-wrap">
-          <video autoplay muted loop playsinline>
-            <source src="./videos/comparison-3.mp4" type="video/mp4">
-          </video>
+        <div class="mapping-row abstract">
+          <div class="mapping-state">
+            <span class="mapping-state-badge">Abstract</span>
+            <h3>No direct visual counterpart</h3>
+            <p>When the referent is conceptual rather than spatial, NoonChi keeps the important term or value visible in a lightweight textual form.</p>
+          </div>
+          <div class="mapping-gallery">
+            <article class="mapping-card">
+              <div class="mapping-card-image">
+                <img src="./images/Abstract_Keyword.png" alt="Abstract referent state example with keywords">
+              </div>
+            </article>
+          </div>
         </div>
-        <div class="video-label">Baseline 3</div>
-        <div class="video-sublabel">TODO: Replace with explanation.</div>
       </div>
-
-      <div class="comparison-cell-ours">
-        <span class="ours-badge">★ Ours</span>
-        <div class="video-half-wrap">
-          <video autoplay muted loop playsinline>
-            <source src="./videos/comparison-ours.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="video-label" style="margin-top:0.6rem;">Our Method</div>
-        <div class="video-sublabel">TODO: Replace with explanation.</div>
-      </div>
-
     </div>
+  </section>
 
-    <h3 class="has-text-centered" style="font-size:1.15rem; font-weight:600; margin-top:3rem; margin-bottom:0.5rem;">Demo Group 2</h3>
-    <p style="color:#666; font-size:0.9rem; margin-bottom:1.5rem;">
-      TODO: Replace with the description for your second comparison section.
-    </p>
-
-    <h4 class="has-text-centered" style="font-size:1.05rem; font-weight:600; margin-bottom:0.5rem;">Sub-demo A</h4>
-    <p style="color:#666; font-size:0.9rem; margin-bottom:1rem;">
-      TODO: Replace with the explanation for sub-demo A.
-    </p>
-
-    <div style="text-align:center; margin-bottom:1.25rem;">
-      <span class="color-legend">
-        <span><span class="legend-dot legend-green"></span><strong>Green</strong> — Final pose</span>
-        <span><span class="legend-dot legend-blue"></span><strong>Blue</strong> — Predicted pose</span>
-        <span><span class="legend-dot legend-red"></span><strong>Red</strong> — Occluded / failure</span>
-      </span>
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>Anonymous submission &middot; UIST 2026 &middot; For reviewer access only</p>
     </div>
+  </footer>
 
-    <div class="side-by-side-grid">
-
-      <div class="comparison-cell-ours" style="border-width:2px;">
-        <span class="ours-badge">★ Ours</span>
-        <div class="video-half-wrap">
-          <video autoplay muted loop playsinline>
-            <source src="./videos/subdemo-a-ours.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="video-label" style="margin-top:0.6rem;">Our Method</div>
-        <div class="video-sublabel">TODO: Replace with explanation.</div>
-      </div>
-
-      <div class="comparison-cell">
-        <div class="video-half-wrap">
-          <video autoplay muted loop playsinline>
-            <source src="./videos/subdemo-a-baseline.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="video-label">Baseline</div>
-        <div class="video-sublabel">TODO: Replace with explanation.</div>
-      </div>
-
-    </div>
-
-    <h4 class="has-text-centered" style="font-size:1.05rem; font-weight:600; margin-top:2.5rem; margin-bottom:0.5rem;">Sub-demo B</h4>
-    <p style="color:#666; font-size:0.9rem; margin-bottom:1rem;">
-      TODO: Replace with the explanation for sub-demo B.
-    </p>
-
-    <div style="text-align:center; margin-bottom:1.25rem;">
-      <span class="color-legend">
-        <span><span class="legend-dot legend-green"></span><strong>Green</strong> — Final pose</span>
-        <span><span class="legend-dot legend-blue"></span><strong>Blue</strong> — Predicted pose</span>
-        <span><span class="legend-dot legend-red"></span><strong>Red</strong> — Occluded / failure</span>
-      </span>
-    </div>
-
-    <div class="side-by-side-grid">
-
-      <div class="comparison-cell-ours" style="border-width:2px;">
-        <span class="ours-badge">★ Ours</span>
-        <div class="video-half-wrap">
-          <video autoplay muted loop playsinline>
-            <source src="./videos/subdemo-b-ours.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="video-label" style="margin-top:0.6rem;">Our Method</div>
-        <div class="video-sublabel">TODO: Replace with explanation.</div>
-      </div>
-
-      <div class="comparison-cell">
-        <div class="video-half-wrap">
-          <video autoplay muted loop playsinline>
-            <source src="./videos/subdemo-b-baseline.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="video-label">Baseline</div>
-        <div class="video-sublabel">TODO: Replace with explanation.</div>
-      </div>
-
-    </div>
-
-    <div style="margin-top:2rem; padding:1rem 1.5rem; background:#f5f5f5; border-radius:8px; font-size:0.88rem; color:#555;">
-      <strong>Design note:</strong>&ensp;Replace this summary box with a short takeaway about what these demos show.
-    </div>
-
-  </div>
-</section>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  const slowVideoNames = [
-    'comparison-1.mp4',
-    'comparison-2.mp4',
-    'comparison-3.mp4',
-    'comparison-ours.mp4',
-    'subdemo-b-ours.mp4',
-    'subdemo-b-baseline.mp4'
-  ];
-
-  document.querySelectorAll('video').forEach(function(v) {
-    var src = v.querySelector('source');
-    var s = src && src.getAttribute('src');
-    if (v.closest('.carousel-slide')) return;
-    if (s && slowVideoNames.some(function(name) { return s.indexOf(name) !== -1; })) {
-      v.playbackRate = 0.2;
-      v.addEventListener('play', function() { this.playbackRate = 0.2; });
-      var wrap = v.closest('.video-half-wrap');
-      if (wrap) {
-        var label = document.createElement('span');
-        label.className = 'video-speed-label';
-        label.textContent = '5x slow';
-        wrap.appendChild(label);
-      }
-    }
-  });
-
-  document.querySelectorAll('.video-half-wrap, .carousel-slide').forEach(function(wrap) {
-    var video = wrap.querySelector('video');
-    if (!video) return;
-    var btn = document.createElement('button');
-    btn.className = 'video-reset-btn';
-    btn.setAttribute('aria-label', 'Restart video');
-    btn.innerHTML = '<i class="fas fa-rotate-left"></i>';
-    btn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      var grid = wrap.closest('.comparison-grid, .side-by-side-grid');
-      var siblings = grid ? grid.querySelectorAll('video') : [video];
-      siblings.forEach(function(v) {
-        v.currentTime = 0;
-        v.play().catch(function(){});
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    // Intersection Observer for fade-in animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
       });
-    });
-    wrap.appendChild(btn);
-  });
-});
-</script>
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
-<footer>
-  <p>
-    This website template is based on the
-    <a href="https://github.com/nerfies/nerfies.github.io" target="_blank">Nerfies</a> project page.
-    It is licensed under a
-    <a href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a> License.
-  </p>
-</footer>
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    const youtubePlayerIds = [
+      'main-demo-player',
+      'art-player',
+      'presentation-player',
+      'machine-player',
+      'shopping-player',
+      'matcha-player'
+    ];
+
+    const youtubePlayers = new Map();
+
+    function pauseOtherYoutubePlayers(activePlayer) {
+      youtubePlayers.forEach(player => {
+        if (player === activePlayer || typeof player.pauseVideo !== 'function') {
+          return;
+        }
+
+        const state = typeof player.getPlayerState === 'function'
+          ? player.getPlayerState()
+          : null;
+
+        if (state === YT.PlayerState.PLAYING || state === YT.PlayerState.BUFFERING) {
+          player.pauseVideo();
+        }
+      });
+    }
+
+    function handleYouTubePlayerReady(event, shouldAutoplay) {
+      if (shouldAutoplay) {
+        event.target.mute();
+        event.target.playVideo();
+      }
+    }
+
+    function handleYouTubePlayerStateChange(event) {
+      if (event.data === YT.PlayerState.PLAYING) {
+        pauseOtherYoutubePlayers(event.target);
+      }
+    }
+
+    function onYouTubeIframeAPIReady() {
+      youtubePlayerIds.forEach(id => {
+        const iframe = document.getElementById(id);
+        if (!iframe) return;
+
+        const shouldAutoplay = iframe.dataset.autoplay === 'true';
+        const player = new YT.Player(id, {
+          events: {
+            onReady: event => handleYouTubePlayerReady(event, shouldAutoplay),
+            onStateChange: handleYouTubePlayerStateChange
+          }
+        });
+
+        youtubePlayers.set(id, player);
+      });
+    }
+
+    window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
+  </script>
 
 </body>
 </html>
